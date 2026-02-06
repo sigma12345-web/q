@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Квантовый Браузер | Современный русский браузер</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌐</text></svg>">
+</head>
+<body>
+    <div class="browser-container">
+        <!-- Заголовок браузера -->
+        <header class="browser-header">
+            <div class="window-controls">
+                <button class="control-btn close" title="Закрыть" onclick="window.close()">
+                    <i class="fas fa-times"></i>
+                </button>
+                <button class="control-btn minimize" title="Свернуть" onclick="minimizeWindow()">
+                    <i class="fas fa-minus"></i>
+                </button>
+                <button class="control-btn maximize" title="Развернуть" onclick="maximizeWindow()">
+                    <i class="fas fa-square"></i>
+                </button>
+            </div>
+            
+            <div class="tabs-container">
+                <div class="tabs-list" id="tabsList">
+                    <!-- Вкладки будут добавляться динамически -->
+                </div>
+                <button class="add-tab-btn" id="addTabBtn" title="Новая вкладка">
+                    <i class="fas fa-plus"></i>
+                </button>
+            </div>
+            
+            <div class="user-menu">
+                <button class="user-btn" id="userMenuBtn" title="Меню пользователя">
+                    <i class="fas fa-user-circle"></i>
+                </button>
+                <div class="dropdown-menu" id="userMenu">
+                    <a href="#"><i class="fas fa-user"></i> Профиль</a>
+                    <a href="#" id="settingsBtn"><i class="fas fa-cog"></i> Настройки</a>
+                    <a href="#" id="historyBtn"><i class="fas fa-history"></i> История</a>
+                    <a href="#" id="bookmarksManagerBtn"><i class="fas fa-bookmark"></i> Закладки</a>
+                    <a href="#" id="themeToggle"><i class="fas fa-moon"></i> Темная тема</a>
+                    <div class="divider"></div>
+                    <a href="#" class="logout" onclick="clearData()"><i class="fas fa-sign-out-alt"></i> Очистить данные</a>
+                </div>
+            </div>
+        </header>
+
+        <!-- Панель навигации -->
+        <nav class="navigation-bar">
+            <div class="nav-controls">
+                <button class="nav-btn" id="backBtn" title="Назад">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <button class="nav-btn" id="forwardBtn" title="Вперед">
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+                <button class="nav-btn" id="reloadBtn" title="Обновить">
+                    <i class="fas fa-redo"></i>
+                </button>
+                <button class="nav-btn" id="homeBtn" title="Домашняя страница">
+                    <i class="fas fa-home"></i>
+                </button>
+            </div>
+            
+            <div class="url-bar">
+                <div class="url-security">
+                    <i class="fas fa-lock" id="securityIcon"></i>
+                </div>
+                <input type="text" 
+                       class="url-input" 
+                       id="urlInput" 
+                       placeholder="Введите URL или поисковый запрос"
+                       value="https://ya.ru">
+                <div class="url-actions">
+                    <button class="url-action-btn" id="bookmarkBtn" title="Добавить в закладки">
+                        <i class="far fa-star"></i>
+                    </button>
+                    <button class="url-action-btn" id="clearBtn" title="Очистить">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="nav-actions">
+                <button class="action-btn" id="downloadsBtn" title="Загрузки">
+                    <i class="fas fa-download"></i>
+                </button>
+                <button class="action-btn" id="bookmarksBtn" title="Закладки">
+                    <i class="fas fa-bookmark"></i>
+                </button>
+                <button class="action-btn" id="extensionsBtn" title="Расширения">
+                    <i class="fas fa-puzzle-piece"></i>
+                </button>
+                <button class="action-btn" id="menuBtn" title="Меню">
+                    <i class="fas fa-ellipsis-h"></i>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Область просмотра веб-страниц -->
+        <main class="browser-content">
+            <!-- Стартовая страница -->
+            <div class="start-page" id="startPage">
+                <div class="start-page-header">
+                    <h1><i class="fas fa-compass"></i> Квантовый Браузер</h1>
+                    <p>Быстрый и безопасный русский браузер нового поколения</p>
+                </div>
+                
+                <div class="search-container">
+                    <div class="search-box">
+                        <i class="fab fa-yandex"></i>
+                        <input type="text" 
+                               id="quickSearch" 
+                               placeholder="Поиск в Яндекс или введите URL">
+                        <button id="quickSearchBtn">
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                    <div class="search-engines">
+                        <button class="engine-btn active" data-engine="yandex">
+                            <i class="fab fa-yandex"></i> Яндекс
+                        </button>
+                        <button class="engine-btn" data-engine="google">
+                            <i class="fab fa-google"></i> Google
+                        </button>
+                        <button class="engine-btn" data-engine="mailru">
+                            <i class="fas fa-envelope"></i> Mail.ru
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="quick-access">
+                    <div class="quick-access-header">
+                        <h3><i class="fas fa-bolt"></i> Быстрый доступ</h3>
+                        <div class="search-quick-links">
+                            <input type="text" 
+                                   id="filterQuickLinks" 
+                                   placeholder="Поиск по названию..."
+                                   class="filter-input">
+                        </div>
+                    </div>
+                    <div class="quick-links" id="quickLinks">
+                        <!-- Быстрые ссылки будут загружены здесь -->
+                    </div>
+                </div>
+                
+                <div class="stats-widget">
+                    <div class="stat-item">
+                        <i class="fas fa-shield-alt"></i>
+                        <div>
+                            <h4>Защищено</h4>
+                            <p>Безопасный просмотр</p>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-bolt"></i>
+                        <div>
+                            <h4>Быстро</h4>
+                            <p>Высокая скорость</p>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-leaf"></i>
+                        <div>
+                            <h4>Эффективно</h4>
+                            <p>Низкое потребление RAM</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Контейнер для веб-страниц -->
+            <div class="webview-container" id="webviewContainer">
+                <!-- iframe будет создаваться динамически -->
+            </div>
+            
+            <!-- Панель загрузок -->
+            <div class="downloads-panel" id="downloadsPanel">
+                <div class="panel-header">
+                    <h3><i class="fas fa-download"></i> Загрузки</h3>
+                    <button class="close-panel" id="closeDownloads">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="downloads-list" id="downloadsList">
+                    <!-- Список загрузок -->
+                </div>
+            </div>
+            
+            <!-- Панель закладок -->
+            <div class="bookmarks-panel" id="bookmarksPanel">
+                <div class="panel-header">
+                    <h3><i class="fas fa-bookmark"></i> Закладки</h3>
+                    <button class="close-panel" id="closeBookmarks">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="bookmarks-search">
+                    <input type="text" 
+                           id="searchBookmarks" 
+                           placeholder="Поиск по названию или URL..."
+                           class="filter-input">
+                </div>
+                <div class="bookmarks-list" id="bookmarksList">
+                    <!-- Список закладок -->
+                </div>
+            </div>
+            
+            <!-- Панель истории -->
+            <div class="history-panel" id="historyPanel">
+                <div class="panel-header">
+                    <h3><i class="fas fa-history"></i> История просмотров</h3>
+                    <button class="close-panel" id="closeHistory">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="history-search">
+                    <input type="text" 
+                           id="searchHistory" 
+                           placeholder="Поиск по истории..."
+                           class="filter-input">
+                </div>
+                <div class="history-list" id="historyList">
+                    <!-- Список истории -->
+                </div>
+            </div>
+        </main>
+
+        <!-- Статус бар -->
+        <footer class="status-bar">
+            <div class="status-left">
+                <span id="pageStatus">
+                    <i class="fas fa-globe"></i> Готово
+                </span>
+                <span id="connectionStatus">
+                    <i class="fas fa-wifi"></i> Онлайн
+                </span>
+            </div>
+            <div class="status-right">
+                <span id="zoomLevel">100%</span>
+                <span id="pageLoadTime">Загружено: 0.0s</span>
+                <span id="memoryUsage">Память: 128 MB</span>
+            </div>
+        </footer>
+
+        <!-- Модальное окно настроек -->
+        <div class="modal" id="settingsModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2><i class="fas fa-cog"></i> Настройки браузера</h2>
+                    <button class="modal-close" id="closeSettings">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="settings-tabs">
+                        <button class="settings-tab active" data-tab="general">Общие</button>
+                        <button class="settings-tab" data-tab="privacy">Приватность</button>
+                        <button class="settings-tab" data-tab="appearance">Внешний вид</button>
+                        <button class="settings-tab" data-tab="search">Поиск</button>
+                    </div>
+                    
+                    <div class="settings-content">
+                        <div class="settings-pane active" id="general-pane">
+                            <h3>Общие настройки</h3>
+                            <div class="setting-item">
+                                <label for="homepage">Домашняя страница</label>
+                                <input type="text" id="homepage" value="https://ya.ru">
+                            </div>
+                            <div class="setting-item">
+                                <label for="defaultDownload">Папка загрузок</label>
+                                <input type="text" id="defaultDownload" value="Загрузки">
+                            </div>
+                            <div class="setting-item">
+                                <label>
+                                    <input type="checkbox" id="autoUpdate" checked>
+                                    Автоматическое обновление
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="settings-pane" id="privacy-pane">
+                            <h3>Приватность и безопасность</h3>
+                            <div class="setting-item">
+                                <label>
+                                    <input type="checkbox" id="blockAds" checked>
+                                    Блокировать рекламу
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <label>
+                                    <input type="checkbox" id="blockTrackers" checked>
+                                    Блокировать трекеры
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <label>
+                                    <input type="checkbox" id="saveHistory" checked>
+                                    Сохранять историю
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="settings-pane" id="search-pane">
+                            <h3>Настройки поиска</h3>
+                            <div class="setting-item">
+                                <label>Поисковая система по умолчанию</label>
+                                <select id="searchEngine">
+                                    <option value="yandex">Яндекс</option>
+                                    <option value="google">Google</option>
+                                    <option value="mailru">Mail.ru</option>
+                                </select>
+                            </div>
+                            <div class="setting-item">
+                                <label>
+                                    <input type="checkbox" id="searchSuggestions" checked>
+                                    Показывать поисковые подсказки
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" id="cancelSettings">Отмена</button>
+                    <button class="btn btn-primary" id="saveSettings">Сохранить</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
